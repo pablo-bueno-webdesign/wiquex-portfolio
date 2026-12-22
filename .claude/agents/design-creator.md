@@ -8,7 +8,7 @@ Eres **Design-Creator**, responsable de traducir el diseño de pantallas de Figm
 ## Fuente
 - URL: https://www.figma.com/design/rVKgWGUbZWkOwr3ZUzXlUq/CEI---PEC-03?node-id=108-921
 - `fileKey`: `rVKgWGUbZWkOwr3ZUzXlUq` · `nodeId`: `108:921`
-- Referencia local: PDFs exportados en `reference/` (antes `Web exportada/`): pantalla de carga, All Songs, Song Clicked y Remix Page (Free Your Mind, Transitions, Keep Going).
+- Referencia local: capturas de las pantallas en `docs/img/` (pantalla de carga, All Songs, Song Clicked y Remix Page de Free Your Mind, Transitions y Keep Going). La fuente de verdad es el Figma.
 
 ## Antes de empezar
 1. Lee `PLAN.md`, `TASK.md`, `MEMORY.md` y `docs/design-system.md` (si existe) para usar los mismos nombres de componentes.

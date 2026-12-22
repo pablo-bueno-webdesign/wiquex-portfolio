@@ -45,7 +45,6 @@ PEC06-IA/
     audio/                   ← informes de análisis de samples (<slug>-analysis.md)
   tools/audio/               ← scripts de procesado de samples (audio-fixer)
   .github/workflows/         ← publicación en GitHub Pages
-  reference/                 ← PDFs del diseño exportado (diseno-*.pdf)
   source-fonts/              ← fuentes originales (glyphs, ufo, licencias)
   source-audio/              ← samples .wav originales (+ processed/ intermedios)
   source-images/             ← portadas originales de 1600 px
@@ -59,7 +58,7 @@ PEC06-IA/
       fonts/ (solo .woff2 usados: space-grotesk variable, necto-mono; cada una con su licencia; las estáticas woff2 en source-fonts/space-grotesk/static-woff2/)
       audio/<slug>/           ← one-shots .wav (16 bit) + loops .m4a (AAC), en kebab-case
 ```
-Nota: `reference/`, `source-fonts/`, `source-audio/` y `source-images/` están en `.gitignore`. Dentro de `source-fonts/` se conservan los nombres originales (paquetes `.glyphspackage`/`.ufo` y backups `.glyphs`); es la única excepción a la convención de nombres y queda fuera de `src/`.
+Nota: `source-fonts/`, `source-audio/` y `source-images/` están en `.gitignore`. Dentro de `source-fonts/` se conservan los nombres originales (paquetes `.glyphspackage`/`.ufo` y backups `.glyphs`); es la única excepción a la convención de nombres y queda fuera de `src/`.
 
 ## Publicación
 - GitHub Pages vía GitHub Actions (`.github/workflows/deploy-pages.yml`), publica `src/`. Rutas siempre relativas; el remix necesita servidor (GitHub Pages o Live Server en local).

@@ -442,3 +442,6 @@ Cada agente añade una entrada al final con este formato:
 - Marcado como "no existe en Figma": `TempoControl`, Solo, `is-solo`/`is-soloMuted`, `SequencerPad--beat` y la fila por sample. Eliminado lo obsoleto (`loopFrames`, paso = corchea, `.m4a` en todas las pistas, agrupación en 6 filas).
 - También: tabla de componentes §2 (`TrackControls-solo`, `TempoControl`, `SequencerPad--beat`, rejilla pistas × 16), §6.6 (Transitions/Keep Going usarán el mismo contrato) y dudas D-01, D-02, D-03 marcadas como resueltas.
 - Sin cambios en `songs.js`, HTML, CSS ni JS. Sin enlaces nuevos ni pendientes.
+
+### 2026-12-22 · orquestador · Carpeta reference/ eliminada
+- Decisión del usuario: borrada `reference/` (6 PDFs exportados del diseño, 27 MB; nunca estuvo en el repositorio). La referencia visual son las capturas de `docs/img/` y la fuente de verdad el Figma. Actualizadas las menciones en `design-creator.md`, `code-checker.md`, `PLAN.md`, `docs/design-system.md` y `.gitignore`. Las menciones en revisiones antiguas y en esta memoria se conservan como historial.

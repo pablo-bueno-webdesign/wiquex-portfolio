@@ -16,7 +16,6 @@ PEC06-IA/
   .claude/agents/
   PLAN.md  TASK.md  MEMORY.md
   docs/                      ← design-system.md, design-specs.md, reviews/
-  reference/                 ← PDFs exportados del diseño (solo consulta)
   src/
     index.html  (+ demás páginas)
     data/songs.js

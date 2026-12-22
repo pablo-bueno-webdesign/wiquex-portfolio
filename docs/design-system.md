@@ -198,7 +198,7 @@ Excepción encontrada: *Controles de pista* usa un gap de **10px** (fuera de la 
 
 ## 4. Breakpoints y grid
 
-El Figma solo contiene diseño **desktop de 1512px de ancho** (frames de pantallas y PDFs de `reference/` a 1512 × 982). No hay grid de columnas definido en el design system.
+El Figma solo contiene diseño **desktop de 1512px de ancho** (frames de pantallas a 1512 × 982; capturas en `docs/img/`). No hay grid de columnas definido en el design system.
 
 | Token | Valor | Estado |
 |---|---|---|

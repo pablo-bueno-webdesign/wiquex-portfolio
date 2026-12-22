@@ -182,3 +182,18 @@ Sin fallos altos. Solo R-201 es medio.
 - [x] T-122 · (hecho por orquestador) R-206 (baja) · `PLAN.md:42-57`: proponer al orquestador la estructura actualizada (`audio/<slug>/` ← one-shots `.wav` + loops `.m4a`; añadir `tools/audio/` y `docs/audio/`).
 - [x] T-123 · R-207 (baja) · Renombrar `tools/audio/process_remix.py` → `process-remix.py` y `update_remix_data.py` → `update-remix-data.py` (anotar en `MEMORY.md` antes), y actualizar las referencias en `docs/audio/free-your-mind-analysis.md` y en las docstrings de los scripts. **Hecho (audio-fixer)**.
 - [x] R-208 (baja) · `src/assets/img/.DS_Store` borrado durante la revisión.
+
+## Fase 7 — Revisión general tras meta tags (review `docs/reviews/review-2026-12-22-d.md`)
+### code-checker
+- [x] T-124 · Revisión general de `src/` (meta tags, workflow, HTML/CSS/JS). **Hecho** → `docs/reviews/review-2026-12-22-d.md`: 0 altos, 2 medios, 5 bajos.
+- [x] T-131 · R-306 (baja) · Borrar `./.DS_Store` y `./source-fonts/.DS_Store`.
+- [x] T-132 · R-307 (baja) · Mover `src/assets/img/logo-wiquex.svg` → `docs/img/logo-wiquex.svg` (anotar antes en `MEMORY.md`) y actualizar la ruta en los comentarios de `tokens.css:103` y `logo.css:2`.
+
+### html-builder
+- [x] T-125 · R-301 (media) · `src/song.html:9,13` y `src/remix.html:9,13`: quitar `<link rel="canonical">` y `<meta property="og:url">` (apuntan a la URL sin `?id=`, que redirige a `index.html`). `index.html` no se toca.
+- [x] T-127 · R-305 (baja) · Quitar ganchos sin uso: `data-js="remixer"`, `"sequencer"` y `"track-pads"` y el `id="tempo-label"` (remix.html:60,96,142,78), y `data-js="song-detail"` (song.html:48). Antes, comprobar con grep que JS no los usa.
+
+### js-builder
+- [x] T-126 · R-302 (media) · `main.js` `SongPage.init` / `RemixPage.init`: crear o actualizar `<link rel="canonical">` con la URL absoluta de `getSongUrl(song)` / `getRemixUrl(song)` (con `createElement`/`setAttribute`). Opcional: meta description con el título. Después de T-125.
+- [x] T-128 · R-303 (baja) · `main.js:456,603`: comprobar que existe `ResizeObserver` (si no, usar `resize`) y envolver `GlassBackground.init` en `try/catch` dentro de `LoadingScreen.init`, para que un fallo del fondo WebGL no deje sin enlazar "Entrar" ni el logo.
+- [x] T-129 · R-304 (baja) · `main.js:603`: inicializar `GlassBackground` de forma perezosa (solo si la intro no se ha visto, o en el primer `show()`).

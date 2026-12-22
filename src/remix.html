@@ -6,11 +6,9 @@
   <title>Remix · wiquex</title>
   <meta name="description" content="Remezcla una canción de wiquex en el navegador: activa pasos del secuenciador, silencia pistas y añade reverb o delay.">
   <meta name="theme-color" content="#0a0a0f">
-  <link rel="canonical" href="https://pablo-bueno-webdesign.github.io/wiquex-portfolio/remix.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="wiquex">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:url" content="https://pablo-bueno-webdesign.github.io/wiquex-portfolio/remix.html">
   <meta property="og:title" content="Remix · wiquex">
   <meta property="og:description" content="Remezcla una canción de wiquex en el navegador: activa pasos del secuenciador, silencia pistas y añade reverb o delay.">
   <meta property="og:image" content="https://pablo-bueno-webdesign.github.io/wiquex-portfolio/assets/img/og-image.jpg">
@@ -57,7 +55,7 @@
       </div>
     </header>
 
-    <section class="Remixer Panel" data-js="remixer" aria-labelledby="remixer-title">
+    <section class="Remixer Panel" aria-labelledby="remixer-title">
       <h2 class="u-visuallyHidden" id="remixer-title">Consola de remix</h2>
 
       <div class="Remixer-controls">
@@ -75,7 +73,7 @@
 
         <!-- JS ajusta min/max/value desde remix.bpmMin/bpmMax/bpm y actualiza tempo-value y remix-bpm -->
         <div class="TempoControl">
-          <label class="TempoControl-label" id="tempo-label" for="tempo-input">Tempo</label>
+          <label class="TempoControl-label" for="tempo-input">Tempo</label>
           <input type="range" class="TempoControl-input" data-js="tempo-input" id="tempo-input" min="100" max="150" step="1" value="126">
           <span class="TempoControl-readout"><output class="TempoControl-value" data-js="tempo-value" for="tempo-input" aria-live="off">126</output> BPM</span>
           <button type="button" class="TempoControl-reset" data-js="tempo-reset">Restablecer</button>
@@ -93,7 +91,7 @@
         </div>
       </div>
 
-      <div class="Sequencer" data-js="sequencer">
+      <div class="Sequencer">
         <!-- Indicadores de paso (decorativos: el estado se comunica con aria-pressed de los pads) -->
         <ol class="Sequencer-steps" aria-hidden="true">
           <li class="StepIndicator" data-js="step-indicator" data-step="0"></li>
@@ -139,7 +137,7 @@
         <button type="button" class="TrackControls-solo" data-js="track-solo" aria-pressed="false" aria-label="Solo">S</button>
       </div>
       <!-- 16 semicorcheas = 1 compás; 2 grupos de 8 por CSS (columna hueca antes del pad 9); --beat = tiempos fuertes 1-5-9-13 -->
-      <div class="Sequencer-pads" data-js="track-pads">
+      <div class="Sequencer-pads">
           <button type="button" class="SequencerPad SequencerPad--beat" data-js="sequencer-pad" data-step="0" aria-pressed="false" aria-label="Paso 1"></button>
           <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="1" aria-pressed="false" aria-label="Paso 2"></button>
           <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="2" aria-pressed="false" aria-label="Paso 3"></button>

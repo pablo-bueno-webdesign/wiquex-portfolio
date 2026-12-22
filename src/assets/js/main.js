@@ -238,6 +238,7 @@
 
     const MAX_DPR = 1.5;
     const STATE_CLASS = 'is-webgl';
+    const CANVAS_HOOK = 'loading-canvas';
     const COLOR_VARS = [
       '--color-loader-bg',
       '--LoadingScreen-blob-1',
@@ -363,6 +364,7 @@
 
       const canvas = document.createElement('canvas');
       canvas.className = 'LoadingScreen-canvas';
+      canvas.dataset.js = CANVAS_HOOK; // gancho para teardown() (R-303)
       const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
       const program = gl && createProgram(gl);
       if (!program) {
@@ -452,13 +454,20 @@
         }
       };
 
-      resize();
-      new ResizeObserver(() => {
+      const onResize = () => {
         resize();
         if (isStatic) {
           start();
         }
-      }).observe(canvas);
+      };
+
+      resize();
+      // R-303: sin ResizeObserver (Safari < 13.1) se recurre al resize de window
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(onResize).observe(canvas);
+      } else {
+        window.addEventListener('resize', onResize, { passive: true });
+      }
 
       if (!isStatic) {
         screen.addEventListener('pointermove', (event) => {
@@ -486,7 +495,16 @@
       return { start };
     };
 
-    return { init };
+    // Deshace lo que init() haya llegado a montar: vuelven las franjas CSS (R-303)
+    const teardown = (screen) => {
+      screen.classList.remove(STATE_CLASS);
+      const canvas = Dom.one(CANVAS_HOOK, screen);
+      if (canvas) {
+        canvas.remove();
+      }
+    };
+
+    return { init, teardown };
   })();
 
   /* ------------------------------------------------------------------ */
@@ -578,15 +596,37 @@
       return enterButton;
     };
 
+    /* Fondo WebGL perezoso (R-304): se crea solo cuando la intro va a verse,
+       una única vez. Si falla, se quitan sus restos y quedan las franjas CSS
+       sin bloquear "Entrar" ni el logo (R-303). */
+    let glass = null;
+    let isGlassInitDone = false;
+
+    const ensureGlass = (screen) => {
+      if (isGlassInitDone) {
+        return glass;
+      }
+      isGlassInitDone = true;
+      try {
+        glass = GlassBackground.init(screen);
+      } catch (error) {
+        glass = null;
+        GlassBackground.teardown(screen);
+      }
+      return glass;
+    };
+
     /* Logo de la cabecera de index.html: vuelve a la pantalla de entrada */
-    const show = (screen, glass) => {
+    const show = (screen) => {
       clearSeen();
       document.documentElement.classList.remove('is-introSeen');
       screen.hidden = false;
       void screen.offsetWidth; // fuerza el estilo inicial para que se anime la entrada
       screen.classList.remove('is-hidden');
-      if (glass) {
-        glass.start();
+      const wasReady = isGlassInitDone;
+      const background = ensureGlass(screen);
+      if (background && wasReady) {
+        background.start(); // init() ya lo arranca la primera vez
       }
       const enterButton = waitForEnter(screen);
       if (enterButton) {
@@ -600,8 +640,6 @@
         return;
       }
 
-      const glass = GlassBackground.init(screen);
-
       const homeLogo = Dom.one('home-logo');
       if (homeLogo) {
         homeLogo.addEventListener('click', (event) => {
@@ -610,7 +648,7 @@
             return;
           }
           event.preventDefault();
-          show(screen, glass);
+          show(screen);
         });
       }
 
@@ -622,6 +660,7 @@
         return;
       }
 
+      ensureGlass(screen);
       waitForEnter(screen);
     };
 
@@ -782,6 +821,21 @@
   const SongHeader = (() => {
     'use strict';
 
+    /* Canonical por canción (R-302): song.html y remix.html no la traen estática */
+    const setCanonical = (relativeUrl) => {
+      const head = document.head;
+      if (!head || typeof relativeUrl !== 'string') {
+        return;
+      }
+      let link = head.querySelector('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        head.appendChild(link);
+      }
+      link.setAttribute('href', new URL(relativeUrl, window.location.href).href);
+    };
+
     const apply = (song) => {
       document.body.dataset.theme = song.theme || song.id;
       Dom.setText(Dom.one('song-title'), song.title);
@@ -791,7 +845,7 @@
       LazyImages.prepare(img, song.cover, `Portada de ${song.title}`, song.coverSrcset);
     };
 
-    return { apply };
+    return { apply, setCanonical };
   })();
 
   /* ------------------------------------------------------------------ */
@@ -842,6 +896,7 @@
         return;
       }
       document.title = `${song.title} · ${SongsData.getArtist()}`;
+      SongHeader.setCanonical(SongsData.getSongUrl(song));
       SongHeader.apply(song);
       Dom.setText(Dom.one('song-meta'), SongsData.getMeta(song));
       renderRemixLink(song);
@@ -1608,6 +1663,7 @@
 
       const remix = song.remix;
       document.title = `Remix de ${song.title} · ${SongsData.getArtist()}`;
+      SongHeader.setCanonical(SongsData.getRemixUrl(song));
       SongHeader.apply(song);
 
       const back = Dom.one('back-to-song');

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Logo · SVG "wiquex" (assets/img/logo-wiquex.svg, inline en el HTML)
+   Logo · SVG "wiquex" (original en docs/img/logo-wiquex.svg, inline en el HTML)
    El <svg class="Logo-mark"> usa fill="currentColor"; el nombre accesible va
    en un <span class="u-visuallyHidden"> hermano.
    Base = cabecera (132 → 168 → 208 px según tokens) · --hero = pantalla de carga

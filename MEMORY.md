@@ -445,3 +445,19 @@ Cada agente añade una entrada al final con este formato:
 
 ### 2026-12-22 · orquestador · Carpeta reference/ eliminada
 - Decisión del usuario: borrada `reference/` (6 PDFs exportados del diseño, 27 MB; nunca estuvo en el repositorio). La referencia visual son las capturas de `docs/img/` y la fuente de verdad el Figma. Actualizadas las menciones en `design-creator.md`, `code-checker.md`, `PLAN.md`, `docs/design-system.md` y `.gitignore`. Las menciones en revisiones antiguas y en esta memoria se conservan como historial.
+
+### 2026-12-22 · code-checker · T-124 (revisión general tras "Meta tags")
+- Informe: `docs/reviews/review-2026-12-22-d.md`. Alcance: `src/` completo + `deploy-pages.yml`. 0 altos, 2 medios, 5 bajos.
+- Sin fallo: la sintaxis JS da OK (jsc), todas las rutas existen (HTML, @import, fuentes, portadas, 11 samples), no hay variables CSS sin definir ni IDs duplicados, las clases SUIT/is-* coinciden entre HTML, JS y CSS, y `og-image` mide 1200×630.
+- Fallos por agente: html-builder 2 (R-301 media: canonical/og:url de song/remix sin `?id=`, que redirige a index; R-305 ganchos sin uso), js-builder 3 (R-302 media: canonical dinámica; R-303 `ResizeObserver` sin comprobar puede bloquear "Entrar"; R-304 WebGL perezoso), code-checker 2 (R-306 `.DS_Store`; R-307 `logo-wiquex.svg` sin uso → `docs/img/`). Tareas T-125…T-132 (sin T-130).
+- Cambios previstos de estructura (R-307, aplicados después en T-132): `src/assets/img/logo-wiquex.svg` → `docs/img/logo-wiquex.svg`.
+
+### 2026-12-22 · code-checker · T-131 y T-132 (R-306, R-307) aplicadas
+- R-306: borrados `./.DS_Store` y `./source-fonts/.DS_Store`. `.gitignore` ya incluía `.DS_Store`.
+- R-307: movido `src/assets/img/logo-wiquex.svg` → `docs/img/logo-wiquex.svg` (movimiento registrado en git como renombrado, equivale a `git mv`). Antes, grep confirmó que ningún HTML, CSS ni JS lo carga: el logo va inline en el HTML. La ruta se actualizó en los comentarios de `tokens.css:103` y `logo.css:2`. `.gitignore` sin cambios.
+
+### 2026-12-22 · js-builder · T-126, T-128 y T-129 (R-302, R-303, R-304)
+- R-302: `SongHeader.setCanonical(relativeUrl)` crea o reutiliza `<link rel="canonical">` en `<head>` (`createElement`/`setAttribute`) con `new URL(..., location.href).href`. Lo llaman `SongPage.init` (`getSongUrl`) y `RemixPage.init` (`getRemixUrl`, tras descartar la redirección sin remix). `getSongUrl`/`getRemixUrl` viven en el módulo `SongsData` de `main.js`, no en `songs.js`. No se ha tocado meta description (opcional).
+- R-303: `GlassBackground` usa `ResizeObserver` solo si `'ResizeObserver' in window`; si no, `resize` de window. Nuevo `GlassBackground.teardown(screen)` (quita `is-webgl` y el canvas, que lleva `data-js="loading-canvas"` creado por JS). `LoadingScreen` envuelve `GlassBackground.init` en `try/catch`; si falla, teardown y quedan las franjas CSS. "Entrar", el logo y `CardTilt.init` se enlazan siempre.
+- R-304: init perezoso en `LoadingScreen.ensureGlass()` (flag `isGlassInitDone`, una sola vez): se llama si la intro se va a mostrar o en el primer `show()` (clic en logo), después de quitar `hidden` para que el canvas tenga tamaño. `show()` ya no recibe `glass`.
+- Sintaxis comprobada con `jsc checkSyntax`: OK.

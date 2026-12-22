@@ -100,7 +100,7 @@
   --letter-spacing-label: 1.2px;         /* + MAYÚSCULAS */
   --letter-spacing-micro: 0.5px;
 
-  /* Logo · SVG "wiquex" (assets/img/logo-wiquex.svg, inline con fill currentColor)
+  /* Logo · SVG "wiquex" (original en docs/img/logo-wiquex.svg, inline con fill currentColor)
      Proporción 422.4 × 98.24 (≈ 4.3 : 1). Se dimensiona por anchura.
      Cabecera: equivale al antiguo texto de 64px (≥1024). Hero: ≈ 62vw. */
   --size-logo-width: 8.25rem;          /* 132px · móvil · SiteHeader */

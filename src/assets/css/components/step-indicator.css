@@ -1,0 +1,23 @@
+/* ==========================================================================
+   StepIndicator · Figma "Indicador de paso" (89:730)
+   Punto de 12 px centrado sobre su columna de pads. Visible en ≥ 1024
+   (lo controla Sequencer-steps).
+   ========================================================================== */
+
+.StepIndicator {
+  justify-self: center;
+  width: var(--size-step);
+  height: var(--size-step);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-strong);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.StepIndicator.is-current {
+  background-color: var(--color-accent);
+}
+
+/* El paso 9 salta la columna hueca que separa los dos grupos de 8 */
+.StepIndicator:nth-child(9) {
+  grid-column-start: 10;
+}

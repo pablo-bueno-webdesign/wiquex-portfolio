@@ -1,0 +1,25 @@
+{
+  "slug": "free-your-mind",
+  "sampleRate": 44100,
+  "bpm": 126,
+  "bpmMin": 100,
+  "bpmMax": 150,
+  "steps": 16,
+  "stepsPerBeat": 4,
+  "tracks": [
+    { "id": "kick", "type": "oneshot", "max": 1.0, "pitched": false },
+    { "id": "snare-1", "type": "oneshot", "max": 1.5, "pitched": false },
+    { "id": "snare-2", "type": "oneshot", "max": 1.5, "pitched": false },
+    { "id": "hi-hat-1", "type": "oneshot", "max": 1.0, "pitched": false, "echo_guard": true,
+      "note": "Lleva un delay grabado (ecos cada ~180 ms, 3/32): se corta el golpe seco." },
+    { "id": "hi-hat-2", "type": "oneshot", "max": 1.0, "pitched": false },
+    { "id": "hi-hats-16th", "type": "oneshot", "max": 1.0, "pitched": false },
+    { "id": "low-hats", "type": "oneshot", "max": 1.0, "pitched": false },
+    { "id": "bass-low-tom", "type": "oneshot", "max": 1.5, "pitched": true, "exclude_steps": [2, 10, 18, 26],
+      "note": "Los golpes en los pasos 2, 10, 18 y 26 son la misma nota sin la caída de tono inicial (otra articulación): se usa la articulación principal." },
+    { "id": "main-melody", "type": "loop", "pitched": true },
+    { "id": "secondary-melody", "type": "oneshot", "max": 1.5, "pitched": true,
+      "note": "Una sola nota: one-shot. Patrón por defecto de 6 notas por compás (decisión del usuario)." },
+    { "id": "vocals", "type": "loop", "pitched": false }
+  ]
+}

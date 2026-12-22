@@ -1,0 +1,52 @@
+/* ==========================================================================
+   SongGrid · rejilla de All Songs (spec §4)
+   1 columna < 768 px · 2 columnas de 505 px máx. (gap 64 / 48) ≥ 768 px
+   ========================================================================== */
+
+.SongGrid {
+  /* Ancho de una portada en Figma (sin token): 505 px */
+  --SongGrid-column: 505px;
+
+  padding-block-end: var(--space-96);
+}
+
+.SongGrid-list {
+  display: grid;
+  grid-template-columns: minmax(0, var(--SongGrid-column));
+  justify-content: center;
+  gap: var(--space-48);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.SongGrid-item {
+  min-width: 0;
+}
+
+/* Mensaje sin JavaScript (dentro de <noscript>) */
+.SongGrid-empty {
+  max-width: var(--size-platform-link);
+  margin-inline: auto;
+  padding: var(--space-24);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .SongGrid-list {
+    grid-template-columns: repeat(2, minmax(0, var(--SongGrid-column)));
+    gap: var(--space-64) var(--space-48);
+  }
+}
+
+@media (min-width: 1024px) {
+  .SongGrid {
+    padding-block-end: var(--space-128);
+  }
+}

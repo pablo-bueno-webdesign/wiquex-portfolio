@@ -1,0 +1,86 @@
+/* ==========================================================================
+   SequencerPad · Figma "Pad secuenciador" (89:727)
+   Círculo fluido (44 px máx.). Apagado: relleno --color-pad-off (Figma) +
+   borde 2 px --color-pad-off-border (R-006 · WCAG 1.4.11: el relleno solo
+   da 1.24:1 sobre el panel; el borde 3.31:1). Estados que pone JS:
+   · is-active   paso activado            → fondo acento, sin borde
+   · is-current  cabezal (paso que suena) → anillo 2 px --color-text
+   · is-active + is-current                → fondo accent-secondary + anillo
+   · --beat      tiempo fuerte (pasos 1-5-9-13): punto central si apagado
+   · is-muted    fila silenciada (llega a todos los pads de la fila):
+                 los activos al 30 % y sin anillo de cabezal (como en Figma);
+                 los apagados conservan su borde al pasar el cabezal
+   (Fila con is-soloMuted: misma atenuación, en sequencer.css.)
+   ========================================================================== */
+
+.SequencerPad {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: var(--border-width-thick) solid var(--color-pad-off-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-pad-off);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.SequencerPad:hover {
+  background-color: var(--color-border-strong);
+}
+
+.SequencerPad.is-active {
+  border-color: transparent;
+  background-color: var(--color-accent);
+}
+
+.SequencerPad.is-current {
+  border-color: var(--color-text);
+}
+
+.SequencerPad.is-active.is-current {
+  background-color: var(--color-accent-secondary);
+}
+
+.SequencerPad.is-muted.is-active {
+  opacity: var(--opacity-muted);
+}
+
+/* Fila silenciada + cabezal: el pad apagado vuelve a su borde (no al anillo
+   del cabezal) y el activo lo pierde, como en Figma. */
+.SequencerPad.is-muted.is-current {
+  border-color: var(--color-pad-off-border);
+}
+
+.SequencerPad.is-muted.is-active.is-current {
+  border-color: transparent;
+}
+
+/* --beat · tiempos fuertes 1-5-9-13 (data-step 0, 4, 8, 12 · T-114).
+   Punto central de 8 px en --color-text-secondary sobre el pad apagado:
+   5.97:1 frente al relleno (3.75:1 en hover), WCAG 1.4.11. Es un punto y no
+   un borde para no confundirse con el anillo del cabezal (is-current) ni con
+   el relleno de is-active; con el pad activo desaparece (solo marca pasos
+   apagados). No toca la rejilla: la separación de grupos sigue igual. */
+.SequencerPad--beat {
+  background-image: radial-gradient(
+    circle,
+    var(--color-text-secondary) var(--space-4),
+    transparent calc(var(--space-4) + var(--border-width-thin))
+  );
+}
+
+.SequencerPad--beat.is-active {
+  background-image: none;
+}
+
+/* ≥ 768 los 16 pads van en una línea: el 9 salta la columna hueca entre
+   grupos (en móvil pasa solo a la segunda línea de 8). */
+@media (min-width: 768px) {
+  .SequencerPad:nth-child(9) {
+    grid-column-start: 10;
+  }
+}

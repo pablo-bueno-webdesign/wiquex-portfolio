@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Estilos base de elementos
+   ========================================================================== */
+
+/* T-060 · El atributo hidden debe ganar siempre: varios componentes con
+   display propio (Button, PlatformLink, SongDetail-platforms…) llevan
+   hidden en el HTML y JS lo quita. Única excepción a la regla de no usar
+   !important fuera de utilidades. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+}
+
+a {
+  text-decoration-thickness: var(--border-width-thin);
+  text-underline-offset: var(--space-4);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Foco visible (PROPUESTO por design-system §7): anillo 2px en el acento
+   del tema activo. Contraste ≥ 4.69:1 sobre --color-bg en los 9 temas. */
+:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-accent);
+  outline-offset: var(--border-width-thick);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Movimiento reducido: los tokens de duración ya pasan a 0 en tokens.css;
+   aquí se cortan además animaciones en bucle y scroll suave. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+  }
+}

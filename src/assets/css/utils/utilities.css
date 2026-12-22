@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Utilidades (u-*) · van al final de main.css y pueden usar !important
+   ========================================================================== */
+
+/* Oculta visualmente pero mantiene el texto para lectores de pantalla */
+.u-visuallyHidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Contenedor de página: ancho máximo del frame de Figma + márgenes laterales
+   responsive (--layout-margin cambia por breakpoint en tokens.css) */
+.u-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-margin);
+}

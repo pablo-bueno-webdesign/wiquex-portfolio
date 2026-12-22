@@ -1,0 +1,8 @@
+# Basura del sistema
+.DS_Store
+
+# Material original que la web no sirve (decisión del usuario, R-019)
+source-audio/
+reference/
+source-images/
+source-fonts/

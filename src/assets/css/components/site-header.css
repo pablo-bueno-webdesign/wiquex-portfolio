@@ -1,0 +1,53 @@
+/* ==========================================================================
+   SiteHeader · logo centrado (+ BackLink a la izquierda en song.html)
+   Figma: logo a 48 px del borde superior; el contenido empieza ~144 px
+   por debajo del logo en desktop.
+   ========================================================================== */
+
+.SiteHeader {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-items: center;
+  row-gap: var(--space-24);
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--space-32) var(--layout-margin) var(--space-48);
+}
+
+.SiteHeader-back {
+  justify-self: start;
+}
+
+/* Logo enlazado: leve realce al pasar el ratón */
+.SiteHeader-logo {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.SiteHeader-logo:hover {
+  opacity: 0.75;
+}
+
+/* ≥480: tres columnas (back | logo | vacío) para centrar el logo de verdad */
+@media (min-width: 480px) {
+  .SiteHeader {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .SiteHeader-back {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .SiteHeader-logo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .SiteHeader {
+    padding-block: var(--space-48) var(--space-128);
+  }
+}

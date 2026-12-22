@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canción · wiquex</title>
+  <meta name="description" content="Escucha una canción de wiquex en Spotify, YouTube o Bandcamp, y abre su remix interactivo.">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="assets/fonts/space-grotesk/space-grotesk-variable-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+  <script src="data/songs.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="song">
+
+  <a class="SkipLink" href="#contenido">Saltar al contenido</a>
+
+  <header class="SiteHeader">
+    <a class="BackLink SiteHeader-back" href="index.html"><span aria-hidden="true">←</span> Canciones</a>
+    <a class="Logo SiteHeader-logo" href="index.html"><svg class="Logo-mark" viewBox="0 0 422.4 98.24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0,.81h14.13v50.11l25.33-24.39,25.32,24.39V.81h14.14v69.68h-14.14l-25.32-25.41-25.33,25.41H0V.81Z"/><path d="M123.54,35.95q0-8.23,2.45-14.85t6.77-11.33,10.27-7.23T155.91,0q5.96,0,10.95,1.72,5,1.73,8.65,4.47V1.23s13.68,0,13.68,0v97.01s-13.69,0-13.69,0v-34.62q-1.8,1.58-4.11,2.98-2.32,1.4-4.95,2.45-2.64,1.05-5.53,1.66-2.89.61-5.85.61-6.93,0-12.73-2.57-5.81-2.56-9.97-7.23-4.16-4.67-6.49-11.18Q123.54,43.83,123.54,35.95ZM137.92,35.95q0,4.15,1.31,7.82,1.32,3.68,3.79,6.45,2.48,2.78,5.97,4.38,3.49,1.61,7.83,1.61,2.78,0,5.41-.67,2.64-.67,5.02-1.9,2.38-1.22,4.48-2.98,2.11-1.75,3.77-3.91v-23.87q-4.2-4.2-8.66-5.98-4.46-1.78-9.13-1.78-4.72,0-8.4,1.6-3.67,1.61-6.19,4.41-2.52,2.8-3.86,6.59Q137.92,31.52,137.92,35.95Z"/><path d="M282.3,35.45q0-7.01,2.27-13.4t6.52-11.29,10.43-7.82T315.55.02t14.08,2.95,10.63,8.09,6.7,12.08,2.34,14.88q0,1-.03,2.13-.02,1.14-.11,2.07h-51.6q.88,3.09,2.84,5.66,1.97,2.57,4.93,4.44,2.95,1.87,6.84,2.89,3.88,1.02,8.6,1.02c1.05,0,4.63-.07,9.38-1.25,3.51-.88,9.13-2.73,15.34-6.98q.01,7.72.03,15.44c-2.77,2.13-5.34,3.47-7.25,4.32-2.5,1.1-4.55,1.67-5.74,1.98q-2.98.79-6.24,1.2-3.26.41-6.86.41-9.21,0-16.14-2.81-6.93-2.8-11.6-7.65-4.67-4.84-7.03-11.38Q282.3,42.98,282.3,35.45ZM334.78,28.74q-.74-2.86-2.29-5.34-1.55-2.48-3.86-4.32-2.31-1.84-5.36-2.89-3.05-1.05-6.7-1.05-3.89,0-7.08,1.11-3.19,1.11-5.59,2.97-2.41,1.87-4,4.32-1.6,2.45-2.34,5.2h37.22Z"/><path d="M379.69,35.69L355.59,1.19h18.67s14.61,21.02,14.61,21.02l13.88-21.01h18.23s-22.68,34.44-22.68,34.44l24.1,34.49h-18.67s-15.06-21.54-15.06-21.54l-13.98,21.54h-18.22S379.69,35.69,379.69,35.69Z"/><polygon points="109.74 57.38 109.74 .81 95.61 .81 95.61 70.48 102.93 70.48 102.93 70.49 116.54 70.49 116.54 57.38 109.74 57.38"/><path d="M267.51,57.15V1.18s-.47,0-.47,0h0s-12.38,0-12.38,0h0s-.83,0-.83,0v46.4q-1.4,1.87-3.31,3.45t-4.14,2.71-4.65,1.78-4.78.64q-5,0-8.35-1.55-3.35-1.54-5.36-4.35-2.01-2.8-2.84-6.74-.84-3.94-.84-8.72V1.18s-13.63,0-13.63,0v36.06q0,8.12,1.57,14.45,1.57,6.33,4.96,10.68,3.4,4.35,8.74,6.63,5.34,2.28,12.83,2.28,4.58,0,9.66-1.64,5.09-1.63,10.13-5.42v5.89s.84,0,.84,0h0s6.42,0,6.42,0h0s11.92.01,11.92.01v-12.97H267.51Z"/></svg><span class="u-visuallyHidden">wiquex · canciones</span></a>
+  </header>
+
+  <main class="u-container" id="contenido" data-js="page-main">
+    <noscript>
+      <p class="NoscriptNotice">Activa JavaScript para ver la canción, su portada y los enlaces para escucharla en Spotify, YouTube o Bandcamp.</p>
+    </noscript>
+
+    <article class="SongDetail" data-js="song-detail">
+
+      <figure class="Cover Cover--featured SongDetail-cover" data-js="song-cover">
+        <img class="Cover-img" data-js="lazy-image" src="assets/img/placeholder.svg" alt="Portada de la canción" data-sizes="(min-width: 1052px) 924px, (min-width: 1024px) calc(100vw - 128px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)" width="924" height="924" decoding="async">
+      </figure>
+
+      <hgroup class="SongDetail-heading">
+        <p class="SongDetail-meta" data-js="song-meta">Single</p>
+        <h1 class="SongDetail-title" data-js="song-title">Canción</h1>
+      </hgroup>
+
+      <div class="SongDetail-actions">
+        <!-- JS fija href="remix.html?id=<slug>" y quita hidden solo si remix.enabled -->
+        <a class="Button Button--primary SongDetail-remix" data-js="remix-link" href="remix.html" hidden>Remix</a>
+      </div>
+
+      <!-- JS quita hidden a la sección si hay al menos un enlace, y a cada <li> con URL (fija el href del <a>) -->
+      <section class="SongDetail-platforms" data-js="platforms" aria-labelledby="platforms-title" hidden>
+        <h2 class="u-visuallyHidden" id="platforms-title">Escuchar en plataformas</h2>
+        <ul class="SongDetail-links">
+          <li class="SongDetail-linkItem" data-js="platform-item" data-platform="spotify" hidden>
+            <a class="PlatformLink PlatformLink--spotify" data-js="platform-link" target="_blank" rel="noopener noreferrer">
+              <span class="PlatformLink-label">Spotify</span>
+              <span class="u-visuallyHidden"> (se abre en una pestaña nueva)</span>
+              <svg class="PlatformLink-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12L12 4M12 10.5V4H5.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+            </a>
+          </li>
+          <li class="SongDetail-linkItem" data-js="platform-item" data-platform="youtube" hidden>
+            <a class="PlatformLink PlatformLink--youtube" data-js="platform-link" target="_blank" rel="noopener noreferrer">
+              <span class="PlatformLink-label">YouTube</span>
+              <span class="u-visuallyHidden"> (se abre en una pestaña nueva)</span>
+              <svg class="PlatformLink-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12L12 4M12 10.5V4H5.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+            </a>
+          </li>
+          <li class="SongDetail-linkItem" data-js="platform-item" data-platform="bandcamp" hidden>
+            <a class="PlatformLink PlatformLink--bandcamp" data-js="platform-link" target="_blank" rel="noopener noreferrer">
+              <span class="PlatformLink-label">Bandcamp</span>
+              <span class="u-visuallyHidden"> (se abre en una pestaña nueva)</span>
+              <svg class="PlatformLink-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12L12 4M12 10.5V4H5.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+</body>
+</html>

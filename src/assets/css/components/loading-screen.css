@@ -1,0 +1,254 @@
+/* ==========================================================================
+   LoadingScreen · overlay de bienvenida (Figma 111:592, spec §3)
+   Lleva data-theme="transitions" en el HTML: el botón Entrar usa
+   Button--primary con ese acento sin CSS propio.
+
+   Fondo "fractal glass" (WebGL): main.js (GlassBackground) añade un
+   <canvas class="LoadingScreen-canvas"> que dibuja el degradado DETRÁS de
+   un cristal acanalado y lo refracta píxel a píxel (7 acanaladuras en
+   móvil, 12 desde 768 px). El ratón deforma el degradado (abombamiento,
+   arrastre y ondas), no lo desplaza. Con el canvas activo el overlay lleva
+   is-webgl y se ocultan las franjas CSS.
+   Respaldo sin WebGL: 7/12 franjas CSS estáticas; cada una pinta la misma
+   mancha desplazada 37.8 % de su ancho por franja (Figma, 82/217 px).
+   Los colores de la mancha se leen también desde el JS (única fuente).
+   Los colores de la mancha son ilustración (design-system §1.3: literales en
+   el CSS del componente); se declaran como custom properties locales.
+   ========================================================================== */
+
+/* Desplazamiento animable de la mancha (deriva lenta, PROPUESTO en spec) */
+@property --LoadingScreen-drift {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.LoadingScreen {
+  /* Ilustración del Figma (sin token, ver cabecera) */
+  --LoadingScreen-blob-1: #6fcdb5;
+  --LoadingScreen-blob-2: #3e95a0;
+  --LoadingScreen-blob-3: #2b5c98;
+  --LoadingScreen-blob-4: rgb(46 58 133 / 0.85);
+  --LoadingScreen-blob-5: rgb(42 38 104 / 0.4);
+  --LoadingScreen-relief-dark: rgb(0 0 0 / 0.45);
+  --LoadingScreen-relief-light: rgb(191 242 230 / 0.1);
+  --LoadingScreen-relief-edge: rgb(0 0 0 / 0.25);
+  --LoadingScreen-sheen: rgb(191 242 230 / 0.22);
+
+  /* Respaldo CSS: posición de la mancha (0–1) · número de franjas visibles */
+  --LoadingScreen-mx: 0.5;
+  --LoadingScreen-my: 0.475;
+  --LoadingScreen-n: 7;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--color-loader-bg);
+  color: var(--color-text);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+/* Salida: anima opacity (JS espera su transitionend y luego pone hidden).
+   visibility se retrasa hasta el final del fundido para sacar el foco. */
+.LoadingScreen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    visibility 0s linear var(--duration-slow);
+}
+
+/* R-005 · intro ya vista en la sesión: assets/js/intro-gate.js pone
+   is-introSeen en <html> antes del primer pintado. Se oculta sin
+   transición para que no haya destello; main.js pone luego hidden +
+   is-hidden como siempre. Excepción documentada a "is-* encadenado al
+   componente": el estado vive en <html> (único elemento disponible antes
+   de que exista el <body>). */
+.is-introSeen .LoadingScreen {
+  display: none;
+}
+
+/* Todas las capas comparten la única celda del grid */
+.LoadingScreen-background,
+.LoadingScreen-logo,
+.LoadingScreen-action {
+  grid-area: 1 / 1;
+}
+
+.LoadingScreen-background {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+/* Lienzo WebGL (lo crea main.js) */
+.LoadingScreen-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Grano del cristal (ruido SVG muy tenue) */
+.LoadingScreen-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* "Fundido vertical" sobre las franjas */
+.LoadingScreen-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-loader-bg) 90%, transparent) 0%,
+    transparent 18%,
+    transparent 82%,
+    color-mix(in srgb, var(--color-loader-bg) 95%, transparent) 100%
+  );
+}
+
+/* Cada franja = una lente. --LoadingScreen-i es su índice (0…n-1).
+   dist = distancia (en franjas) entre el puntero y el centro de la franja. */
+.LoadingScreen-stripe {
+  --LoadingScreen-i: 0;
+  --LoadingScreen-dist: calc(var(--LoadingScreen-mx) * var(--LoadingScreen-n) - var(--LoadingScreen-i) - 0.5);
+  --LoadingScreen-x: calc(50% + var(--LoadingScreen-dist) * 37.8% + var(--LoadingScreen-drift));
+  --LoadingScreen-y: calc(50% + (var(--LoadingScreen-my) - 0.5) * 80%);
+
+  flex: 1 1 0;
+  background-color: var(--color-loader-bg);
+  background-image:
+    /* relieve de la acanaladura */
+    linear-gradient(
+      90deg,
+      var(--LoadingScreen-relief-dark) 0%,
+      transparent 14%,
+      transparent 80%,
+      var(--LoadingScreen-relief-light) 94%,
+      rgb(255 255 255 / 0.08) 97%,
+      var(--LoadingScreen-relief-edge) 100%
+    ),
+    /* reflejo interno: se mueve al revés que la mancha */
+    radial-gradient(
+      calc(9% * var(--LoadingScreen-n)) 22% at calc(50% - var(--LoadingScreen-dist) * 18%) var(--LoadingScreen-y),
+      var(--LoadingScreen-sheen) 0%,
+      transparent 100%
+    ),
+    /* mancha de color refractada (radio x ≈ 29vw, 203 % con 7 franjas) */
+    radial-gradient(
+      calc(29% * var(--LoadingScreen-n)) 42% at var(--LoadingScreen-x) var(--LoadingScreen-y),
+      var(--LoadingScreen-blob-1) 0%,
+      var(--LoadingScreen-blob-2) 28%,
+      var(--LoadingScreen-blob-3) 52%,
+      var(--LoadingScreen-blob-4) 72%,
+      var(--LoadingScreen-blob-5) 88%,
+      transparent 100%
+    );
+}
+
+.LoadingScreen-stripe:nth-child(2)  { --LoadingScreen-i: 1; }
+.LoadingScreen-stripe:nth-child(3)  { --LoadingScreen-i: 2; }
+.LoadingScreen-stripe:nth-child(4)  { --LoadingScreen-i: 3; }
+.LoadingScreen-stripe:nth-child(5)  { --LoadingScreen-i: 4; }
+.LoadingScreen-stripe:nth-child(6)  { --LoadingScreen-i: 5; }
+.LoadingScreen-stripe:nth-child(7)  { --LoadingScreen-i: 6; }
+.LoadingScreen-stripe:nth-child(8)  { --LoadingScreen-i: 7; }
+.LoadingScreen-stripe:nth-child(9)  { --LoadingScreen-i: 8; }
+.LoadingScreen-stripe:nth-child(10) { --LoadingScreen-i: 9; }
+.LoadingScreen-stripe:nth-child(11) { --LoadingScreen-i: 10; }
+.LoadingScreen-stripe:nth-child(12) { --LoadingScreen-i: 11; }
+
+/* Móvil: solo 7 franjas (como en Figma) */
+.LoadingScreen-stripe:nth-child(n + 8) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .LoadingScreen {
+    --LoadingScreen-n: 12;
+  }
+
+  .LoadingScreen-stripe:nth-child(n + 8) {
+    display: block;
+  }
+}
+
+/* Con WebGL: el canvas sustituye a las franjas y a su deriva CSS */
+.LoadingScreen.is-webgl .LoadingScreen-stripe {
+  display: none;
+}
+
+.LoadingScreen.is-webgl .LoadingScreen-background {
+  animation: none;
+}
+
+.LoadingScreen-logo {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0.5rem 2rem rgb(10 11 28 / 0.35));
+}
+
+/* Botón Entrar: 46 px de alto, padding lateral 56 px, a 84 px del borde
+   inferior (Figma). */
+.LoadingScreen-action {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  margin-block-end: calc(var(--space-64) + var(--space-16) + var(--space-4));
+  padding-inline: calc(var(--space-48) + var(--space-8));
+}
+
+/* Animaciones (PROPUESTAS, no están en Figma). Solo sin reduced motion.
+   Duraciones derivadas de --duration-slow (400 ms): entrada 800 ms,
+   deriva de la mancha 24 s ida y vuelta. */
+@media (prefers-reduced-motion: no-preference) {
+  .LoadingScreen-background {
+    animation: LoadingScreen-drift calc(var(--duration-slow) * 30) var(--ease-standard) infinite alternate;
+  }
+
+  .LoadingScreen-logo,
+  .LoadingScreen-action {
+    animation: LoadingScreen-enter calc(var(--duration-slow) * 2) var(--ease-out) both;
+  }
+
+  .LoadingScreen-action {
+    animation-delay: var(--duration-slow);
+  }
+}
+
+@keyframes LoadingScreen-drift {
+  from { --LoadingScreen-drift: -12%; }
+  to { --LoadingScreen-drift: 12%; }
+}
+
+@keyframes LoadingScreen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-24));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

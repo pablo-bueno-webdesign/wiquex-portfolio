@@ -1,0 +1,49 @@
+/* ==========================================================================
+   TransportButton · Figma "Botón transporte" (89:755)
+   Círculo 52 px, icono SVG inline 20 px en currentColor.
+   Play y Filtro son toggles (is-active + aria-pressed); Stop y Aleatorio
+   son acciones. Play llega con disabled hasta decodificar los samples.
+   Los modificadores --play/--stop/--filter/--shuffle solo identifican el
+   icono: no cambian el estilo.
+   ========================================================================== */
+
+.TransportButton {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-transport);
+  height: var(--size-transport);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.TransportButton:hover {
+  border-color: var(--color-border-strong);
+}
+
+.TransportButton.is-active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.TransportButton:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.TransportButton:disabled:hover {
+  border-color: var(--color-border-subtle);
+}
+
+.TransportButton-icon {
+  width: var(--size-icon-transport);
+  height: var(--size-icon-transport);
+}

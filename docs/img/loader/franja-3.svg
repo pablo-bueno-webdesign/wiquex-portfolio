@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="217" height="982" viewBox="0 0 217 982" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Franja 3" clip-path="url(#clip0_0_8)">
+<g id="Mancha de color" filter="url(#filter0_f_0_8)">
+<ellipse cx="190.08" cy="471" rx="440" ry="418" fill="url(#paint0_radial_0_8)"/>
+</g>
+<rect id="Relieve franja" width="217" height="982" fill="url(#paint1_linear_0_8)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="-279.92" y="23" width="940" height="896" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="15" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<radialGradient id="paint0_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(190.08 471) scale(440 418)">
+<stop stop-color="#6FCDB5"/>
+<stop offset="0.28" stop-color="#3E95A0"/>
+<stop offset="0.52" stop-color="#2B5C98"/>
+<stop offset="0.72" stop-color="#2E3A85" stop-opacity="0.85"/>
+<stop offset="0.88" stop-color="#2A2668" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#0A0B1C" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_8" x1="0" y1="491" x2="217" y2="491" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.45"/>
+<stop offset="0.14" stop-opacity="0"/>
+<stop offset="0.8" stop-color="white" stop-opacity="0"/>
+<stop offset="0.96" stop-color="#BFF2E6" stop-opacity="0.1"/>
+<stop offset="1" stop-opacity="0.25"/>
+</linearGradient>
+<clipPath id="clip0_0_8">
+<rect width="217" height="982" fill="white"/>
+</clipPath>
+</defs>
+</svg>

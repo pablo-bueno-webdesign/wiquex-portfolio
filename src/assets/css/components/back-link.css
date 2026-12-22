@@ -1,0 +1,22 @@
+/* ==========================================================================
+   BackLink · "← Canciones" / "← Volver a la canción" (estilo Label)
+   ========================================================================== */
+
+.BackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.BackLink:hover,
+.BackLink:focus-visible {
+  color: var(--color-text);
+}

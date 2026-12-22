@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remix · wiquex</title>
+  <meta name="description" content="Remezcla una canción de wiquex en el navegador: activa pasos del secuenciador, silencia pistas y añade reverb o delay.">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="assets/fonts/space-grotesk/space-grotesk-variable-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+  <script src="data/songs.js" defer></script>
+  <script src="assets/js/audio/remix-player.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="remix">
+
+  <a class="SkipLink" href="#contenido">Saltar al contenido</a>
+
+  <main class="RemixPage u-container" id="contenido" data-js="page-main">
+
+    <noscript>
+      <p class="NoscriptNotice">Activa JavaScript para usar el remix: el secuenciador y los sonidos funcionan con JavaScript.</p>
+    </noscript>
+
+    <header class="RemixPage-header">
+      <!-- JS fija href="song.html?id=<slug>" -->
+      <a class="BackLink RemixPage-back" data-js="back-to-song" href="song.html"><span aria-hidden="true">←</span> Volver a la canción</a>
+
+      <figure class="Cover RemixPage-cover" data-js="song-cover">
+        <img class="Cover-img" data-js="lazy-image" src="assets/img/placeholder.svg" alt="Portada de la canción" data-sizes="(min-width: 1024px) 250px, 160px" width="250" height="250" decoding="async">
+      </figure>
+
+      <div class="RemixPage-info">
+        <p class="RemixPage-artist" data-js="artist-name">wiquex</p>
+        <h1 class="RemixPage-title"><span class="u-visuallyHidden">Remix de </span><span data-js="song-title">Canción</span></h1>
+        <p class="RemixPage-meta"><span data-js="remix-bpm">—</span> BPM · <span data-js="remix-steps">16</span> pasos</p>
+      </div>
+    </header>
+
+    <section class="Remixer Panel" data-js="remixer" aria-labelledby="remixer-title">
+      <h2 class="u-visuallyHidden" id="remixer-title">Consola de remix</h2>
+
+      <div class="Remixer-controls">
+        <div class="Remixer-transport" role="group" aria-label="Transporte">
+          <!-- Play deshabilitado hasta que audio-builder decodifique todos los samples -->
+          <button type="button" class="TransportButton TransportButton--play" data-js="transport-play" aria-pressed="false" disabled>
+            <svg class="TransportButton-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L16.5 10L6 16.5V3.5Z" fill="currentColor"/></svg>
+            <span class="u-visuallyHidden">Reproducir</span>
+          </button>
+          <button type="button" class="TransportButton TransportButton--stop" data-js="transport-stop">
+            <svg class="TransportButton-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 4.5H6.5C5.39543 4.5 4.5 5.39543 4.5 6.5V13.5C4.5 14.6046 5.39543 15.5 6.5 15.5H13.5C14.6046 15.5 15.5 14.6046 15.5 13.5V6.5C15.5 5.39543 14.6046 4.5 13.5 4.5Z" fill="currentColor"/></svg>
+            <span class="u-visuallyHidden">Detener</span>
+          </button>
+        </div>
+
+        <!-- JS ajusta min/max/value desde remix.bpmMin/bpmMax/bpm y actualiza tempo-value y remix-bpm -->
+        <div class="TempoControl">
+          <label class="TempoControl-label" id="tempo-label" for="tempo-input">Tempo</label>
+          <input type="range" class="TempoControl-input" data-js="tempo-input" id="tempo-input" min="100" max="150" step="1" value="126">
+          <span class="TempoControl-readout"><output class="TempoControl-value" data-js="tempo-value" for="tempo-input" aria-live="off">126</output> BPM</span>
+          <button type="button" class="TempoControl-reset" data-js="tempo-reset">Restablecer</button>
+        </div>
+
+        <div class="Remixer-global" role="group" aria-label="Controles globales">
+          <button type="button" class="TransportButton TransportButton--filter" data-js="transport-filter" aria-pressed="false">
+            <svg class="TransportButton-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6H17M6 10H14M8.5 14H11.5" stroke-width="1.8" stroke-linecap="round" stroke="currentColor"/></svg>
+            <span class="u-visuallyHidden">Filtro paso bajo</span>
+          </button>
+          <button type="button" class="TransportButton TransportButton--shuffle" data-js="transport-shuffle">
+            <svg class="TransportButton-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6H6.5L13 14H17M15 16L17 14L15 12M3 14H6.5L8.5 11.5M11 8.5L13 6H17M15 8L17 6L15 4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+            <span class="u-visuallyHidden">Patrón aleatorio</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="Sequencer" data-js="sequencer">
+        <!-- Indicadores de paso (decorativos: el estado se comunica con aria-pressed de los pads) -->
+        <ol class="Sequencer-steps" aria-hidden="true">
+          <li class="StepIndicator" data-js="step-indicator" data-step="0"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="1"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="2"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="3"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="4"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="5"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="6"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="7"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="8"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="9"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="10"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="11"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="12"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="13"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="14"></li>
+          <li class="StepIndicator" data-js="step-indicator" data-step="15"></li>
+        </ol>
+
+        <!-- JS clona track-row-template por cada elemento de remix.tracks (11 en Free Your Mind) -->
+        <div class="Remixer-tracks" data-js="remix-tracks"></div>
+
+        <span class="Sequencer-divider" aria-hidden="true"></span>
+      </div>
+
+      <p class="Remixer-hint" data-js="remix-hint" aria-live="polite">Pulsa los círculos para activar sonidos · el anillo blanco marca el paso que suena</p>
+    </section>
+
+  </main>
+
+  <template data-js="track-row-template">
+    <div class="Sequencer-row" data-js="track-row" role="group" aria-label="Pista">
+      <div class="TrackControls" data-js="track-controls">
+        <span class="TrackControls-number" data-js="track-number" aria-hidden="true">01</span>
+        <span class="TrackControls-name" data-js="track-name">Pista</span>
+        <button type="button" class="TrackControls-effect" data-js="track-effect" data-effect="reverb" aria-pressed="false">Reverb</button>
+        <button type="button" class="TrackControls-effect" data-js="track-effect" data-effect="delay" aria-pressed="false">Delay</button>
+        <button type="button" class="TrackControls-mute" data-js="track-mute" aria-pressed="false" aria-label="Silenciar pista">
+          <svg class="TrackControls-muteIcon" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5H4.5L8 2V12L4.5 9H2V5Z" fill="currentColor"/></svg>
+        </button>
+        <!-- Solo exclusivo: JS pone aria-label="Solo <label>" y alterna aria-pressed / is-active -->
+        <button type="button" class="TrackControls-solo" data-js="track-solo" aria-pressed="false" aria-label="Solo">S</button>
+      </div>
+      <!-- 16 semicorcheas = 1 compás; 2 grupos de 8 por CSS (columna hueca antes del pad 9); --beat = tiempos fuertes 1-5-9-13 -->
+      <div class="Sequencer-pads" data-js="track-pads">
+          <button type="button" class="SequencerPad SequencerPad--beat" data-js="sequencer-pad" data-step="0" aria-pressed="false" aria-label="Paso 1"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="1" aria-pressed="false" aria-label="Paso 2"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="2" aria-pressed="false" aria-label="Paso 3"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="3" aria-pressed="false" aria-label="Paso 4"></button>
+          <button type="button" class="SequencerPad SequencerPad--beat" data-js="sequencer-pad" data-step="4" aria-pressed="false" aria-label="Paso 5"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="5" aria-pressed="false" aria-label="Paso 6"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="6" aria-pressed="false" aria-label="Paso 7"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="7" aria-pressed="false" aria-label="Paso 8"></button>
+          <button type="button" class="SequencerPad SequencerPad--beat" data-js="sequencer-pad" data-step="8" aria-pressed="false" aria-label="Paso 9"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="9" aria-pressed="false" aria-label="Paso 10"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="10" aria-pressed="false" aria-label="Paso 11"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="11" aria-pressed="false" aria-label="Paso 12"></button>
+          <button type="button" class="SequencerPad SequencerPad--beat" data-js="sequencer-pad" data-step="12" aria-pressed="false" aria-label="Paso 13"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="13" aria-pressed="false" aria-label="Paso 14"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="14" aria-pressed="false" aria-label="Paso 15"></button>
+          <button type="button" class="SequencerPad" data-js="sequencer-pad" data-step="15" aria-pressed="false" aria-label="Paso 16"></button>
+      </div>
+    </div>
+  </template>
+
+</body>
+</html>

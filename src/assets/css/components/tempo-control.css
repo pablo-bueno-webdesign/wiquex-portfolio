@@ -1,0 +1,176 @@
+/* ==========================================================================
+   TempoControl · tempo del remix (T-112/T-114 · no existe en Figma)
+   Tercer hijo de Remixer-controls, entre Remixer-transport y Remixer-global.
+   Etiqueta · range (100–150 BPM) · lectura "126 BPM" · Restablecer.
+   Se respeta el orden del DOM en todos los anchos (orden de foco = visual).
+
+   · < 480    Línea propia (100 %): etiqueta · range · lectura, y
+              Restablecer debajo a la izquierda.
+   · 480–767  Línea propia con los 4 elementos en una fila.
+   · ≥ 768    Entre transporte y controles globales en la misma línea; el
+              range absorbe el ancho libre y todo se centra en vertical con
+              los botones de transporte.
+
+   Range: pista de 4 px en --color-pad-off-border (3.31:1 sobre el panel,
+   WCAG 1.4.11) y pulgar de 16 px con el acento del tema (≥4.39:1 sobre el
+   panel en los 9 temas) y borde --color-surface para separarlo de la pista.
+   Foco: el outline global de :focus-visible (base.css) rodea el control y,
+   además, el pulgar recibe un anillo --color-text.
+   Movimiento: las transiciones usan --duration-* (0 ms con
+   prefers-reduced-motion, ver tokens.css).
+   ========================================================================== */
+
+.TempoControl {
+  --TempoControl-track: var(--space-4);
+  --TempoControl-thumb: var(--space-16);
+
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  min-width: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.TempoControl-label {
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Range · se quita la apariencia nativa y se estilan pista y pulgar en cada
+   motor (los selectores de pseudo-elementos de distintos motores no se
+   pueden agrupar: un selector desconocido invalida toda la regla).
+   -------------------------------------------------------------------------- */
+.TempoControl-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-track-button);
+  margin: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* Chrome / Safari / Edge */
+.TempoControl-input::-webkit-slider-runnable-track {
+  height: var(--TempoControl-track);
+  border-radius: var(--radius-full);
+  background-color: var(--color-pad-off-border);
+}
+
+.TempoControl-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--TempoControl-thumb);
+  height: var(--TempoControl-thumb);
+  margin-top: calc((var(--TempoControl-track) - var(--TempoControl-thumb)) / 2);
+  border: var(--border-width-thick) solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.TempoControl-input:hover::-webkit-slider-thumb {
+  background-color: var(--color-accent-secondary);
+}
+
+.TempoControl-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 var(--border-width-thick) var(--color-text);
+}
+
+/* Firefox */
+.TempoControl-input::-moz-range-track {
+  height: var(--TempoControl-track);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-pad-off-border);
+}
+
+.TempoControl-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--TempoControl-thumb);
+  height: var(--TempoControl-thumb);
+  border: var(--border-width-thick) solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.TempoControl-input:hover::-moz-range-thumb {
+  background-color: var(--color-accent-secondary);
+}
+
+.TempoControl-input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 var(--border-width-thick) var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Lectura "126 BPM": cifras tabulares para que no baile al arrastrar
+   -------------------------------------------------------------------------- */
+.TempoControl-readout {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.TempoControl-value {
+  color: var(--color-accent-text);
+}
+
+/* --------------------------------------------------------------------------
+   Restablecer · chip fantasma (mismo lenguaje que TrackControls-effect)
+   -------------------------------------------------------------------------- */
+.TempoControl-reset {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: var(--size-track-button);
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  text-transform: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.TempoControl-reset:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+@media (min-width: 480px) {
+  .TempoControl {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .TempoControl-reset {
+    grid-column: auto;
+  }
+}
+
+/* ≥ 768: misma línea que transporte y controles globales; el control se
+   estira en el hueco central y los separa con su propio margen. */
+@media (min-width: 768px) {
+  .TempoControl {
+    flex: 1 1 0;
+    margin-inline: var(--space-12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .TempoControl {
+    margin-inline: var(--space-32);
+  }
+}

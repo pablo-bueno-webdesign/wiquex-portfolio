@@ -1,0 +1,49 @@
+/* ==========================================================================
+   main.css · solo @import, en orden de cascada
+   base → componentes genéricos → componentes de página → utilidades
+
+   Por qué @import (R-009): sin bundler, es el único modo de mantener un
+   archivo por componente con UN solo punto de entrada y el orden de cascada
+   en un único sitio (las 3 páginas enlazan solo main.css). El coste es un
+   viaje extra: los imports se descubren al descargar main.css, pero luego
+   se piden en paralelo (HTTP/2 en GitHub Pages; ~55 KB sin comprimir). Pasar a 25
+   <link> repetidos en 3 HTML duplicaría el orden y obligaría a tocar el HTML
+   por cada componente nuevo; concatenar a mano rompería "un archivo por
+   componente". Si algún día hay build, se concatena este mismo orden.
+   Archivos en kebab-case (song-card.css → .SongCard); rutas exactas en
+   minúsculas, GitHub Pages distingue mayúsculas.
+   ========================================================================== */
+
+/* Base */
+@import url("base/tokens.css");
+@import url("base/fonts.css");
+@import url("base/reset.css");
+@import url("base/base.css");
+
+/* Componentes genéricos (design system) */
+@import url("components/logo.css");
+@import url("components/button.css");
+@import url("components/skip-link.css");
+@import url("components/back-link.css");
+@import url("components/cover.css");
+@import url("components/panel.css");
+@import url("components/platform-link.css");
+@import url("components/transport-button.css");
+
+/* Componentes de página */
+@import url("components/site-header.css");
+@import url("components/loading-screen.css");
+@import url("components/song-grid.css");
+@import url("components/song-card.css");
+@import url("components/song-detail.css");
+@import url("components/remix-page.css");
+@import url("components/remixer.css");
+@import url("components/tempo-control.css");
+@import url("components/sequencer.css");
+@import url("components/step-indicator.css");
+@import url("components/sequencer-pad.css");
+@import url("components/track-controls.css");
+@import url("components/noscript-notice.css");
+
+/* Utilidades (siempre al final) */
+@import url("utils/utilities.css");

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Remixer · consola del remix (Figma "Sound-console" 114:705, spec §6.1)
+   El fondo/borde/radio/padding los da Panel.
+   ========================================================================== */
+
+.Remixer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.Remixer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.Remixer-transport,
+.Remixer-global {
+  display: flex;
+  gap: var(--space-12);
+}
+
+/* Contenedor de filas: en ≥1024 es subgrid de Sequencer (ver sequencer.css) */
+.Remixer-tracks {
+  display: grid;
+  row-gap: var(--space-24);
+}
+
+.Remixer-hint {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-micro);
+  line-height: var(--line-height-micro);
+  letter-spacing: var(--letter-spacing-micro);
+  color: var(--color-text-tertiary);
+}
+
+/* Error de carga de los samples: texto principal para que destaque */
+.Remixer-hint.is-error {
+  color: var(--color-text);
+}
+
+/* ≥ 1024: Remixer-tracks es subgrid de Sequencer (columnas compartidas con
+   Sequencer-steps; ver sequencer.css) y ocupa su segunda fila. */
+@media (min-width: 1024px) {
+  .Remixer-tracks {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: subgrid;
+    row-gap: var(--space-16);
+  }
+
+  /* 1024–1511 (T-116): relleno lateral del Panel a 12 px para que el
+     secuenciador quepa sin scroll; ≥ 1512 vuelve a los 24 px de Panel. */
+  .Remixer {
+    padding-inline: var(--space-12);
+  }
+}
+
+@media (min-width: 1512px) {
+  .Remixer {
+    padding-inline: var(--space-24);
+  }
+}

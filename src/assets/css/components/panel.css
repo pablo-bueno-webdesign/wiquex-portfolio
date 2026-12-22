@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Panel · superficie con borde (referencia: tarjeta "Paleta" del Figma)
+   ========================================================================== */
+
+.Panel {
+  background-color: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .Panel {
+    padding: var(--space-24);
+  }
+}

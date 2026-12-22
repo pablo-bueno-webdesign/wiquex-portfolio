@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Cover · Figma "Portada" (89:721)
+   Cuadrada, radio 12. La imagen se carga en diferido (JS → is-loaded).
+   ========================================================================== */
+
+.Cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-pad-off);
+}
+
+/* Portada destacada: única elevación del sistema */
+.Cover--featured {
+  box-shadow: var(--shadow-cover);
+}
+
+/* Mientras no carga se ve el placeholder/fondo; JS añade is-loaded y la
+   imagen aparece con un fundido (--duration-slow, 0 con reduced motion). */
+.Cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.Cover-img.is-loaded {
+  opacity: 1;
+}
+
+/* Error de carga: se oculta la imagen rota y queda el fondo de superficie */
+.Cover-img.is-error {
+  opacity: 0;
+  background-color: var(--color-surface);
+}

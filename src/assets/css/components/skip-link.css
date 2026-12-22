@@ -1,0 +1,35 @@
+/* ==========================================================================
+   SkipLink · "Saltar al contenido" (R-013) → <a class="SkipLink" href="#contenido">
+   index.html: primer hijo de .SiteHeader (grid); song/remix: primer hijo de
+   <body>. Va fuera del flujo (position: absolute) para no ocupar celda del
+   grid ni descentrar el logo. Oculto por encima del borde superior hasta
+   recibir foco; sigue siendo enfocable y legible por lectores de pantalla.
+   Contraste: --color-bg sobre --color-text ≈ 18:1. El anillo de foco
+   (acento) lo pone :focus-visible en base.css.
+   Capa: entre --z-header y --z-overlay (en index la LoadingScreen lo tapa,
+   aunque ahí ya está inerte).
+   ========================================================================== */
+
+.SkipLink {
+  position: absolute;
+  inset-block-start: var(--space-8);
+  inset-inline-start: var(--layout-margin);
+  z-index: calc(var(--z-header) + 1);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body-s);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(calc(-100% - var(--space-16)));
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.SkipLink:focus,
+.SkipLink:focus-visible {
+  transform: none;
+}

@@ -1,0 +1,78 @@
+/* ==========================================================================
+   SongDetail · bloque central de Song Clicked (spec §5)
+   Columna centrada de 924 px máx., gap 40 px, portada con sombra.
+   ========================================================================== */
+
+.SongDetail {
+  /* Ancho de la columna en Figma (sin token): 924 px */
+  --SongDetail-width: 924px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-32) + var(--space-8));
+  max-width: var(--SongDetail-width);
+  margin-inline: auto;
+  padding-block-end: var(--space-96);
+  text-align: center;
+}
+
+.SongDetail-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.SongDetail-meta {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.SongDetail-title {
+  font-size: var(--font-size-display-m);
+  line-height: var(--line-height-display-m);
+  letter-spacing: var(--letter-spacing-display-m);
+  overflow-wrap: anywhere;
+}
+
+.SongDetail-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.SongDetail-remix {
+  width: 100%;
+  max-width: var(--size-platform-link);
+}
+
+.SongDetail-platforms {
+  width: 100%;
+}
+
+.SongDetail-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.SongDetail-linkItem {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .SongDetail {
+    padding-block-end: calc(var(--space-128) + var(--space-12));
+  }
+}

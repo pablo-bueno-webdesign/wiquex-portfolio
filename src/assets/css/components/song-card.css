@@ -1,0 +1,130 @@
+/* ==========================================================================
+   SongCard · tarjeta de canción (spec §4, T-061)
+   - Enlace estirado: .SongCard-link (dentro del h2) cubre toda la tarjeta.
+   - data-theme="<slug>" en la tarjeta → el acento es el de cada canción.
+   - Hover/foco: borde 2 px en acento + --shadow-cover +
+     elevación, cta "Ver canción →" en --color-accent-text.
+   - Tilt 3D: JS escribe --tilt-x / --tilt-y (en deg) en .SongCard y añade
+     .is-tilting mientras el ratón se mueve. Sin valor = 0.
+   ========================================================================== */
+
+.SongCard {
+  /* Perspectiva del tilt (spec §4: perspective(1000px), sin token) */
+  --SongCard-perspective: 1000px;
+  --SongCard-lift: 0px;
+
+  position: relative;
+  perspective: var(--SongCard-perspective);
+}
+
+.SongCard-cover {
+  box-shadow: none;
+  transform:
+    translateY(var(--SongCard-lift))
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+/* Mientras JS mueve el tilt la transform sigue al ratón sin retardo; la
+   transición se mantiene para la sombra y para volver a 0 al salir. */
+.SongCard.is-tilting .SongCard-cover {
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.SongCard:hover,
+.SongCard:focus-within {
+  --SongCard-lift: calc(var(--space-4) * -1);
+}
+
+.SongCard:hover .SongCard-cover,
+.SongCard:focus-within .SongCard-cover {
+  box-shadow:
+    0 0 0 var(--border-width-thick) var(--color-accent),
+    var(--shadow-cover);
+}
+
+.SongCard-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-block-start: calc(var(--space-16) + var(--space-4));
+}
+
+.SongCard-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.SongCard-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-title);
+  letter-spacing: var(--letter-spacing-title);
+}
+
+.SongCard-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Enlace estirado: el área clicable es toda la tarjeta */
+.SongCard-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+/* El anillo de foco se dibuja en el ::after (toda la tarjeta) */
+.SongCard-link:focus-visible {
+  outline: none;
+}
+
+.SongCard-link:focus-visible::after {
+  outline: var(--border-width-thick) solid var(--color-accent);
+  outline-offset: var(--space-8);
+}
+
+.SongCard-meta,
+.SongCard-cta {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.SongCard-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.SongCard-ctaLabel {
+  display: none;
+}
+
+.SongCard:hover .SongCard-cta,
+.SongCard:focus-within .SongCard-cta {
+  color: var(--color-accent-text);
+}
+
+.SongCard:hover .SongCard-ctaLabel,
+.SongCard:focus-within .SongCard-ctaLabel {
+  display: inline;
+}
+
+/* Sin tilt ni elevación con movimiento reducido (se mantienen borde y sombra) */
+@media (prefers-reduced-motion: reduce) {
+  .SongCard-cover {
+    transform: none;
+  }
+}

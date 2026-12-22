@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Button · Figma "Botón" (89:693)
+   Píldora con texto estilo Button (Necto Mono 14, MAYÚS, +1.5px).
+   Solo se implementa la variante primaria: es la única que usa el HTML.
+   ========================================================================== */
+
+.Button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-32);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+/* Primario: acento del tema activo. Hover/foco con accent-secondary y su
+   color de texto AA (--color-on-accent-secondary, design-system §1.4). */
+.Button--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.Button--primary:hover,
+.Button--primary:focus-visible {
+  background-color: var(--color-accent-secondary);
+  border-color: var(--color-accent-secondary);
+  color: var(--color-on-accent-secondary);
+}

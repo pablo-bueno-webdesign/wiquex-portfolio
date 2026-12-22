@@ -1,0 +1,20 @@
+/* ==========================================================================
+   NoscriptNotice · aviso sin JavaScript (R-014) en song.html y remix.html
+   <noscript><p class="NoscriptNotice">…</p></noscript>, primer hijo de <main>.
+   Mismo aspecto que .SongGrid-empty (superficie, borde sutil, texto
+   secundario, centrado). El relleno de la página se oculta en noscript.css.
+   ========================================================================== */
+
+.NoscriptNotice {
+  max-width: var(--size-platform-link);
+  margin-inline: auto;
+  margin-block-end: var(--space-48);
+  padding: var(--space-24);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  text-align: center;
+}

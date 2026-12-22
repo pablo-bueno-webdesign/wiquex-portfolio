@@ -1,0 +1,59 @@
+/* ==========================================================================
+   PlatformLink · Figma "Enlace plataforma" (89:702)
+   Píldora 320 px máx., etiqueta estilo Button a la izquierda y flecha ↗.
+   ========================================================================== */
+
+.PlatformLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: var(--size-platform-link);
+  padding: var(--space-16) var(--space-24);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-button);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+/* Hover: borde 1.5 px en acento. Se suma el medio píxel extra con una
+   sombra interior para no mover el contenido. */
+.PlatformLink:hover,
+.PlatformLink:focus-visible {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 calc(var(--border-width-medium) - var(--border-width-thin)) var(--color-accent);
+}
+
+.PlatformLink-icon {
+  flex-shrink: 0;
+  width: var(--size-icon-link);
+  height: var(--size-icon-link);
+  color: var(--color-text-secondary);
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+/* Flecha en acento (icono = gráfico, 3:1) y desplazada 2 px ↗ (PROPUESTO) */
+.PlatformLink:hover .PlatformLink-icon,
+.PlatformLink:focus-visible .PlatformLink-icon {
+  color: var(--color-accent);
+  transform: translate(var(--border-width-thick), calc(var(--border-width-thick) * -1));
+}
+
+.PlatformLink-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

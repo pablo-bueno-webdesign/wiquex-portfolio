@@ -1,0 +1,17 @@
+/* ==========================================================================
+   noscript.css · solo se carga sin JavaScript (dentro de <noscript> en el
+   <head> de index.html, song.html y remix.html).
+   · index: sin JS nadie puede pulsar "Entrar", así que la pantalla de carga
+     no debe tapar la página. El aviso .SongGrid-empty vive en
+     components/song-grid.css.
+   · song / remix: se oculta el contenido de relleno ("Canción", portada
+     placeholder, secuenciador vacío) para que solo se vea el aviso
+     .NoscriptNotice (components/noscript-notice.css).
+   ========================================================================== */
+
+.LoadingScreen,
+.SongDetail,
+.RemixPage-header,
+.Remixer {
+  display: none;
+}

@@ -1,0 +1,175 @@
+/* ==========================================================================
+   TrackControls · Figma "Controles de pista" (89:778, spec §6.2)
+   Número · nombre (chip) · Reverb · Delay · Silenciar · Solo (T-114).
+   < 480: flex con salto: número + nombre en la primera línea (la base del
+          nombre deja menos hueco que cualquier chip) y Reverb · Delay ·
+          Silenciar · Solo en la segunda. Con 6 controles en una línea el
+          nombre se quedaba en ~25 px a 320 px de ancho.
+   480–1023: grid propio de 6 columnas a todo el ancho (el nombre ocupa el
+          hueco libre, así los chips quedan alineados entre filas).
+   ≥1024: subgrid de Sequencer (ver sequencer.css), sticky a la izquierda.
+          1024–1511 compacto (T-116): huecos de 4 px, chips con 4 px de
+          relleno lateral y nombre con elipsis si no cabe (el nombre
+          completo sigue en el texto y en el aria-label de la fila).
+   ≥1512: valores del Figma.
+   ========================================================================== */
+
+.TrackControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-4);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.TrackControls-number {
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.TrackControls-name {
+  justify-self: start;
+  min-width: min(100%, var(--size-track-name));
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  flex: 1 1 calc(100% - var(--space-48));
+  overflow-wrap: break-word;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.TrackControls-effect {
+  padding: var(--space-8);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.TrackControls-effect:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+/* Efecto activado (no definido en Figma · PROPUESTO por design-system) */
+.TrackControls-effect.is-active {
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.TrackControls-mute,
+.TrackControls-solo {
+  display: grid;
+  place-items: center;
+  width: var(--size-track-button);
+  height: var(--size-track-button);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.TrackControls-mute:hover,
+.TrackControls-solo:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.TrackControls-mute.is-active,
+.TrackControls-solo.is-active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Solo: chip de texto "S" del mismo tamaño que Silenciar. Hereda la
+   tipografía mono de TrackControls (reset.css: font inherit); sin tracking
+   para que la letra quede centrada. Activo = acento + --color-on-accent (AA
+   en todos los temas, design-system §1.4/§7). */
+.TrackControls-solo {
+  line-height: var(--line-height-button);
+  letter-spacing: 0;
+}
+
+.TrackControls-muteIcon {
+  width: var(--size-icon-track);
+  height: var(--size-icon-track);
+}
+
+/* Pista silenciada: chip del nombre sin relleno y texto terciario (AA) */
+.TrackControls.is-muted .TrackControls-name {
+  background-color: var(--color-surface);
+  color: var(--color-text-tertiary);
+}
+
+@media (min-width: 480px) {
+  .TrackControls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+    gap: var(--gap-track);
+  }
+
+  .TrackControls-effect {
+    padding-inline: var(--space-12);
+  }
+}
+
+/* ≥ 1024: TrackControls ocupa las 6 primeras columnas de Sequencer como
+   subgrid (chips alineados entre filas). Queda fijo al inicio de la línea si
+   el secuenciador hace scroll horizontal; el fondo y el padding final tapan
+   los pads que pasan por debajo y separan controles y pads. */
+@media (min-width: 1024px) {
+  .TrackControls {
+    grid-column: 1 / 7;
+    grid-template-columns: subgrid;
+    gap: var(--space-4);
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: calc(var(--z-base) + 1);
+    padding-inline-end: var(--space-8);
+    background-color: var(--color-surface);
+  }
+
+  /* --TrackControls-name-min la define Sequencer (es su columna) */
+  .TrackControls-name {
+    min-width: var(--TrackControls-name-min, var(--size-track-name));
+    max-width: 100%;
+    padding-inline: var(--space-8);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .TrackControls-effect {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (min-width: 1512px) {
+  .TrackControls {
+    gap: var(--gap-track);
+    padding-inline-end: var(--space-64);
+  }
+
+  .TrackControls-name {
+    min-width: var(--size-track-name);
+    padding-inline: var(--space-12);
+  }
+
+  .TrackControls-effect {
+    padding-inline: var(--space-12);
+  }
+}

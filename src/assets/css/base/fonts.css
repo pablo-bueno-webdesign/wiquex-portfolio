@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Fuentes · @font-face (woff2, font-display: swap)
+   Las rutas son relativas a este archivo (css/base/ → assets/fonts/).
+   Space Grotesk: fuente variable (eje wght 300–700); el design system usa
+   400, 500 y 700, así que no hace falta declarar las estáticas.
+   Necto Mono: solo Regular 400.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../../fonts/space-grotesk/space-grotesk-variable-wght.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Necto Mono";
+  src: url("../../fonts/necto-mono/necto-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
